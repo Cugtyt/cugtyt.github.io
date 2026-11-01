@@ -10,6 +10,17 @@
 
 # 最近文章：
 
+## [**Durability Is a Decision, Not an Architecture: Let the Agent Own the Lifetime**](https://cugtyt.github.io/blog/llm-application/durability-is-a-decision)
+
+> Router–worker topology matters less than who owns a worker's lifetime and who sends its next input. As models improve, an always-on main agent can act as a host that writes, feeds, supervises, and ends its own workers, keeping only mechanisms in a thin runtime.
+
+* **Two Axes**: Separate lifetime ownership from input routing and peer messaging
+* **Host Model**: Treat generated PTC programs and workflows as apps the main agent runs
+* **Thin Runtime**: Keep state, failure signals, kill, subscriptions, and scopes in code
+* **Next Step**: Let routing, lifetime, and supervision move from fixed systems into the model
+
+---
+
 ## [**Personal Modeling Through Models and Harnesses**](https://cugtyt.github.io/blog/llm-application/personal-modeling)
 
 > A model and personal harness can form an evolving representation of an individual. Validated populations of these agents could help explore needs, recommendations, advertising, and work.

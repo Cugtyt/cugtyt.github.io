@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Two axes of delegated work: lifetime owner and input source</title>
+  <rect width="960" height="600" fill="#ffffff"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2933">Two independent axes of delegated work</text>
+  <text x="480" y="58" text-anchor="middle" font-size="13" fill="#52606d">Horizontal: who owns the worker's lifetime. Vertical: who can send the worker its next input.</text>
+
+  <!-- vertical axis label -->
+  <text x="34" y="185" text-anchor="middle" font-size="13" fill="#52606d" transform="rotate(-90 34 185)">Peers or events</text>
+  <text x="34" y="390" text-anchor="middle" font-size="13" fill="#52606d" transform="rotate(-90 34 390)">Caller only</text>
+
+  <!-- top-left: agent teams -->
+  <rect x="60" y="80" width="430" height="200" rx="10" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="80" y="112" font-size="17" font-weight="600" fill="#1f2933">Claude Code agent teams</text>
+  <text x="80" y="140" font-size="14" fill="#334e68">Each agent has a mailbox; teammates message</text>
+  <text x="80" y="160" font-size="14" fill="#334e68">each other by name.</text>
+  <text x="80" y="188" font-size="14" fill="#334e68">One team per session, scoped to the lead.</text>
+  <text x="80" y="208" font-size="14" fill="#334e68">/resume does not restore in-process teammates.</text>
+
+  <!-- top-right: deepseek -->
+  <rect x="510" y="80" width="430" height="200" rx="10" fill="#fff8ef" stroke="#d9822b" stroke-width="2.5"/>
+  <text x="530" y="112" font-size="17" font-weight="600" fill="#1f2933">DeepSeek super-agent</text>
+  <text x="530" y="140" font-size="14" fill="#5c3c10">Events on a subscribed thread go straight</text>
+  <text x="530" y="160" font-size="14" fill="#5c3c10">to the worker that owns it.</text>
+  <text x="530" y="188" font-size="14" fill="#5c3c10">Workers cannot start or message other sessions.</text>
+  <text x="530" y="208" font-size="14" fill="#5c3c10">Tickets, sessions and subscriptions survive</text>
+  <text x="530" y="228" font-size="14" fill="#5c3c10">a host restart.</text>
+
+  <!-- bottom-left: caller-bound -->
+  <rect x="60" y="295" width="430" height="200" rx="10" fill="#f0f4f8" stroke="#9fb3c8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="80" y="327" font-size="17" font-weight="600" fill="#1f2933">PTC, dynamic workflows, one-shot subagents</text>
+  <text x="80" y="355" font-size="14" fill="#334e68">Run inside the caller's turn; return a result</text>
+  <text x="80" y="375" font-size="14" fill="#334e68">and disappear.</text>
+  <text x="80" y="408" font-size="17" font-weight="600" fill="#1f2933">In-process multi-turn sessions</text>
+  <text x="80" y="436" font-size="14" fill="#334e68">A handle can continue the same session, but</text>
+  <text x="80" y="456" font-size="14" fill="#334e68">it ends when the owning process ends.</text>
+
+  <!-- bottom-right: resumable sessions -->
+  <rect x="510" y="295" width="430" height="200" rx="10" fill="#fff8ef" stroke="#d9822b" stroke-width="2.5"/>
+  <text x="530" y="327" font-size="17" font-weight="600" fill="#1f2933">Resumable sessions</text>
+  <text x="530" y="355" font-size="14" fill="#5c3c10">A saved session id outlives the process that</text>
+  <text x="530" y="375" font-size="14" fill="#5c3c10">started it (e.g. claude --resume, codex resume).</text>
+  <text x="530" y="403" font-size="14" fill="#5c3c10">Only its owner sends the next input.</text>
+  <text x="530" y="423" font-size="14" fill="#5c3c10">The host model's durable, host-fed worker</text>
+  <text x="530" y="443" font-size="14" fill="#5c3c10">sits here.</text>
+
+  <!-- horizontal axis labels -->
+  <text x="275" y="518" text-anchor="middle" font-size="13" fill="#52606d">Bound to the caller's runtime</text>
+  <text x="725" y="518" text-anchor="middle" font-size="13" fill="#52606d">Outlives the turn that created it</text>
+
+  <!-- failure notes -->
+  <rect x="60" y="532" width="430" height="54" rx="6" fill="#e6edf3"/>
+  <text x="76" y="555" font-size="13" fill="#243b53">Typical failure: a leaked child when cleanup fails</text>
+  <text x="76" y="574" font-size="13" fill="#243b53">as the caller exits (e.g. orphaned tmux sessions).</text>
+  <rect x="510" y="532" width="430" height="54" rx="6" fill="#fde8cf"/>
+  <text x="526" y="555" font-size="13" fill="#5c3c10">Needs an explicit owner, end rules and health checks:</text>
+  <text x="526" y="574" font-size="13" fill="#5c3c10">stalled or drifting workers; finished but retained state.</text>
+</svg>
