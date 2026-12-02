@@ -10,6 +10,18 @@
 
 # 最近文章：
 
+## [**The Worker–Supervisor Pattern: Dual Agents for Human Control**](https://cugtyt.github.io/blog/llm-application/supervisor-agent-for-human-control)
+
+> The human gives a task directly to a worker and separately starts a supervisor to observe it. Delegation and concise success reports can still leave complex work hard to verify against user intent. The supervisor helps interpret evidence and steer with approval, while the human continues to interact with and steer the worker directly.
+
+* **Separate Agents**: Start and task the worker directly; separately start the supervisor to observe its progress
+* **Delegation Limits**: Compare subagents and DeepSeek's SuperAgent pattern with the human's remaining monitoring burden
+* **Process Verification**: Check actions and artifacts against user intent; reported success can still miss the expected outcome
+* **Direct and Approved Steering**: Steer the worker yourself, or approve a supervisor message and check the subsequent actions
+
+---
+
+
 ## [**Durability Is a Decision, Not an Architecture: Let the Agent Own the Lifetime**](https://cugtyt.github.io/blog/llm-application/durability-is-a-decision)
 
 > Router–worker topology matters less than who owns a worker's lifetime and who sends its next input. As models improve, an always-on main agent can act as a host that writes, feeds, supervises, and ends its own workers, keeping only mechanisms in a thin runtime.
